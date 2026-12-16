@@ -292,7 +292,7 @@ function claimUI(r) {
   if (r.rec) { const t = new Date(r.rec).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
     el.innerHTML = `<div class="stamp">✓ ${esc(C.staff)}จดคะแนนแล้ว ${t} น.</div><div style="margin-top:8px;color:var(--mute)">รอลุ้นประกาศผลทีมตอนท้ายนะ! 🏆</div>`; return; }
   el.innerHTML = `<div class="show"><div class="hand">👉📱</div><div><b>ยื่นมือถือให้${esc(C.staff)}จดคะแนนเลย!</b><br>
-      <span>ถ้า${esc(C.staff)}ไม่ได้จด <b style="font-size:14px;color:${TEAMS[r.team][1]}">ทีม${TEAMS[r.team][0]}</b> จะ<b style="font-size:14px">เสียสิทธิ์รับรางวัล</b>ตอนท้าย</span></div></div>
+      <span>ถ้า${esc(C.staff)}ไม่ได้จด <b style="font-size:14px;color:${TEAMS[r.team][1]}">ทีม${TEAMS[r.team][0]}</b> คะแนนของเราจะ<b style="font-size:14px">เป็น 0</b> ทีมเสียคะแนน</span></div></div>
     <button class="hold" id="hold"><i></i><span>สำหรับ${esc(C.staff)}: <b>กดค้าง</b> เมื่อจดคะแนนแล้ว</span></button>`;
   const b = $('#hold'), bar = b.querySelector('i'); let t0 = 0, raf = 0;
   const stop = () => { cancelAnimationFrame(raf); t0 = 0; bar.style.width = '0'; };
